@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>El Inicio de la Empresa</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script>
+		// Tema base reutilizable para mantener consistencia visual en toda la landing.
+		tailwind.config = {
+			theme: {
+				extend: {
+					colors: {
+						brand: {
+							50: "#eef6ff",
+							100: "#d9eaff",
+							600: "#1857a4",
+							700: "#134581",
+							900: "#0a2340"
+						},
+						accent: "#d19a39"
+					},
+					boxShadow: {
+						soft: "0 10px 30px rgba(10, 35, 64, 0.14)"
+					}
+				}
+			}
+		};
+	</script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+	<div class="relative overflow-hidden">
+		<!-- Fondo decorativo global -->
+		<div class="absolute inset-0 -z-10 bg-gradient-to-br from-brand-50 via-slate-100 to-white"></div>
+		<div class="absolute -top-32 -right-24 h-80 w-80 rounded-full bg-brand-100 blur-3xl opacity-70 -z-10"></div>
+		<div class="absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-amber-100 blur-3xl opacity-70 -z-10"></div>
+
+		<!-- Header fijo con navegación principal -->
+		<header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur">
+			<div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+				<h1 class="text-lg font-extrabold tracking-wide text-brand-900 md:text-xl">El Inicio de la Empresa</h1>
+				<nav aria-label="Navegación principal">
+					<ul class="flex items-center gap-2 text-sm font-semibold md:gap-4 md:text-base">
+						<li><a href="#inicio" class="rounded-full px-4 py-2 text-slate-700 transition hover:bg-brand-100 hover:text-brand-900">Inicio</a></li>
+						<li><a href="#contenido" class="rounded-full px-4 py-2 text-slate-700 transition hover:bg-brand-100 hover:text-brand-900">Contenido</a></li>
+						<li><a href="#contactos" class="rounded-full px-4 py-2 text-slate-700 transition hover:bg-brand-100 hover:text-brand-900">Contactos</a></li>
+						<li><a href="#perfil" class="rounded-full bg-brand-900 px-4 py-2 text-white transition hover:bg-brand-700">Perfil</a></li>
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<!-- Sección principal de dashboard (Inicio) -->
+			<section id="inicio" class="mx-auto max-w-6xl px-6 pb-16 pt-16 md:pt-20">
+				<div class="flex flex-col gap-6 lg:flex-row lg:items-start">
+					<!-- Aside: buzón centralizado de notificaciones -->
+					<aside id="buzon" aria-label="Buzon de notificaciones" class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft md:p-8 lg:sticky lg:top-24 lg:w-[22rem] lg:shrink-0">
+						<div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+							<div>
+								<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Centro de alertas</p>
+								<h3 class="text-2xl font-extrabold text-brand-900">Buzon de notificaciones</h3>
+							</div>
+							<span class="rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700">7 sin leer</span>
+						</div>
+
+						<div class="grid gap-4">
+							<div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+								<p class="mb-3 text-sm font-bold text-slate-700">Redes sociales</p>
+								<div class="space-y-3 text-sm">
+									<details class="group rounded-xl border border-slate-200 bg-white p-3">
+										<summary class="flex cursor-pointer list-none items-center justify-between gap-2">
+											<div class="flex items-center gap-2">
+												<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-pink-100 text-[10px] font-bold text-pink-700">IG</span>
+												<p class="font-semibold text-slate-800">34 comentarios nuevos</p>
+											</div>
+											<span class="text-xs text-slate-400 transition group-open:rotate-180">v</span>
+										</summary>
+										<div class="mt-2 border-t border-slate-100 pt-2 text-xs text-slate-500">
+											<p>Instagram reporto alta actividad en publicaciones recientes.</p>
+											<p class="mt-1">Hace 12 min</p>
+										</div>
+									</details>
+									<details class="group rounded-xl border border-slate-200 bg-white p-3">
+										<summary class="flex cursor-pointer list-none items-center justify-between gap-2">
+											<div class="flex items-center gap-2">
+												<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-red-100 text-[10px] font-bold text-red-700">YT</span>
+												<p class="font-semibold text-slate-800">Pico de visualizaciones video #18</p>
+											</div>
+											<span class="text-xs text-slate-400 transition group-open:rotate-180">v</span>
+										</summary>
+										<div class="mt-2 border-t border-slate-100 pt-2 text-xs text-slate-500">
+											<p>YouTube marca un aumento del 22% en retencion durante las primeras 24h.</p>
+											<p class="mt-1">Hace 35 min</p>
+										</div>
+									</details>
+									<details class="group rounded-xl border border-slate-200 bg-white p-3">
+										<summary class="flex cursor-pointer list-none items-center justify-between gap-2">
+											<div class="flex items-center gap-2">
+												<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-100 text-[10px] font-bold text-sky-700">TT</span>
+												<p class="font-semibold text-slate-800">2 menciones de marca detectadas</p>
+											</div>
+											<span class="text-xs text-slate-400 transition group-open:rotate-180">v</span>
+										</summary>
+										<div class="mt-2 border-t border-slate-100 pt-2 text-xs text-slate-500">
+											<p>TikTok detecto menciones organicas con potencial de colaboracion.</p>
+											<p class="mt-1">Hace 1 h</p>
+										</div>
+									</details>
+								</div>
+							</div>
+
+							<div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+								<p class="mb-3 text-sm font-bold text-slate-700">Empresa</p>
+								<div class="space-y-3 text-sm">
+									<details class="group rounded-xl border border-amber-200 bg-amber-50 p-3">
+										<summary class="flex cursor-pointer list-none items-center justify-between gap-2">
+											<div class="flex items-center gap-2">
+												<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-[10px] font-bold text-amber-700">FN</span>
+												<p class="font-semibold text-amber-900">Caida de precio medio (-6.4%)</p>
+											</div>
+											<span class="text-xs text-amber-600 transition group-open:rotate-180">v</span>
+										</summary>
+										<div class="mt-2 border-t border-amber-200 pt-2 text-xs text-amber-800">
+											<p>Revisar descuento aplicado en bundles y ajustar margen objetivo.</p>
+											<p class="mt-1 font-semibold">Prioridad alta</p>
+										</div>
+									</details>
+									<details class="group rounded-xl border border-slate-200 bg-white p-3">
+										<summary class="flex cursor-pointer list-none items-center justify-between gap-2">
+											<div class="flex items-center gap-2">
+												<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-700">VT</span>
+												<p class="font-semibold text-slate-800">5 leads listos para seguimiento</p>
+											</div>
+											<span class="text-xs text-slate-400 transition group-open:rotate-180">v</span>
+										</summary>
+										<div class="mt-2 border-t border-slate-100 pt-2 text-xs text-slate-500">
+											<p>Leads con interes en colaboraciones Q3 y patrocinio de contenido.</p>
+											<p class="mt-1">Hoy 09:40</p>
+										</div>
+									</details>
+									<details class="group rounded-xl border border-slate-200 bg-white p-3">
+										<summary class="flex cursor-pointer list-none items-center justify-between gap-2">
+											<div class="flex items-center gap-2">
+												<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-indigo-100 text-[10px] font-bold text-indigo-700">OP</span>
+												<p class="font-semibold text-slate-800">Contrato de colaboracion pendiente</p>
+											</div>
+											<span class="text-xs text-slate-400 transition group-open:rotate-180">v</span>
+										</summary>
+										<div class="mt-2 border-t border-slate-100 pt-2 text-xs text-slate-500">
+											<p>Falta firma de la marca y validacion legal del alcance de campana.</p>
+											<p class="mt-1">Hoy 08:15</p>
+										</div>
+									</details>
+								</div>
+							</div>
+						</div>
+					</aside>
+
+					<div class="flex-1 space-y-6">
+					<div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft md:p-8">
+						<p class="mb-3 inline-flex rounded-full bg-brand-100 px-4 py-1 text-sm font-semibold text-brand-700">Bloque superior</p>
+						<!-- Tarjetas KPI principales -->
+						<div class="grid gap-4 md:grid-cols-4">
+							<div class="relative overflow-hidden rounded-2xl border border-sky-100 bg-slate-50 p-5">
+								<!-- Coloca la imagen enviada como /revenue-bg.png para mostrar este fondo -->
+								<div class="absolute inset-0 bg-[url('./revenue-bg.png')] bg-cover bg-center opacity-25"></div>
+								<div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/80 to-white/90"></div>
+								<div class="relative z-10">
+									<p class="text-sm font-semibold text-slate-500">Revenue</p>
+									<p class="mt-2 text-3xl font-extrabold text-brand-700">USD 48.600</p>
+									<p class="mt-1 text-xs font-medium text-emerald-600">+12.8% vs mes anterior</p>
+								</div>
+							</div>
+							<div class="rounded-2xl bg-slate-50 p-5">
+								<p class="text-sm font-semibold text-slate-500">MRR (suscripciones)</p>
+								<p class="mt-2 text-3xl font-extrabold text-brand-700">USD 9.900</p>
+								<p class="mt-1 text-xs font-medium text-emerald-600">+7.1% crecimiento sostenido</p>
+							</div>
+							<div class="rounded-2xl bg-slate-50 p-5">
+								<p class="text-sm font-semibold text-slate-500">Precio medio de venta</p>
+								<p class="mt-2 text-3xl font-extrabold text-brand-700">USD 112</p>
+								<p class="mt-1 text-xs font-medium text-rose-600">-6.4% vs periodo anterior</p>
+							</div>
+							<div class="rounded-2xl bg-slate-50 p-5">
+								<p class="text-sm font-semibold text-slate-500">Usuarios activos</p>
+								<p class="mt-2 text-3xl font-extrabold text-brand-700">132 mil</p>
+								<p class="mt-1 text-xs font-medium text-emerald-600">+1.6% crecimiento anual</p>
+							</div>
+						</div>
+						<!-- Mini dashboard: gráficos compactos de los KPI -->
+						<div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+							<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+								<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Visualizaciones</p>
+								<p class="text-xs font-semibold text-slate-400">Ultimos 6 anos</p>
+							</div>
+							<div class="grid gap-4 md:grid-cols-3">
+								<!-- Revenue: línea con área para mostrar tendencia + volumen -->
+								<div class="rounded-2xl border border-slate-200 bg-white p-4">
+									<div class="mb-2 flex items-center justify-between">
+										<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Revenue</p>
+										<span class="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-600">+12.8%</span>
+									</div>
+									<svg viewBox="0 0 220 90" class="h-24 w-full" aria-label="Revenue anual con tendencia">
+										<path d="M20 70 H210 M20 50 H210 M20 30 H210" stroke="#e2e8f0" stroke-width="1" fill="none"></path>
+										<path d="M20 14 V70" stroke="#cbd5e1" stroke-width="1.2"></path>
+										<path d="M20 58 L55 52 L90 48 L125 38 L160 30 L195 22 L195 70 L20 70 Z" fill="#bfdbfe" opacity="0.45"></path>
+										<path d="M20 58 L55 52 L90 48 L125 38 L160 30 L195 22" stroke="#1857a4" stroke-width="2.8" fill="none" stroke-linecap="round"></path>
+										<circle cx="195" cy="22" r="3.2" fill="#1857a4"></circle>
+										<text x="12" y="72" font-size="8" fill="#94a3b8">0</text>
+										<text x="6" y="52" font-size="8" fill="#94a3b8">25k</text>
+										<text x="6" y="32" font-size="8" fill="#94a3b8">50k</text>
+									</svg>
+									<div class="mt-1 flex justify-center gap-3 text-[10px] font-semibold text-slate-400">
+										<span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span>
+									</div>
+								</div>
+
+								<!-- MRR: barras mensuales para comparar recurrencia por período -->
+								<div class="rounded-2xl border border-slate-200 bg-white p-4">
+									<div class="mb-2 flex items-center justify-between">
+										<p class="text-xs font-bold uppercase tracking-wider text-slate-500">MRR</p>
+										<span class="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-600">+7.1%</span>
+									</div>
+									<svg viewBox="0 0 220 90" class="h-24 w-full" aria-label="MRR anual en barras">
+										<path d="M20 70 H210 M20 50 H210 M20 30 H210" stroke="#e2e8f0" stroke-width="1" fill="none"></path>
+										<path d="M20 14 V70" stroke="#cbd5e1" stroke-width="1.2"></path>
+										<rect x="30" y="52" width="18" height="18" rx="2" fill="#93c5fd"></rect>
+										<rect x="58" y="48" width="18" height="22" rx="2" fill="#60a5fa"></rect>
+										<rect x="86" y="44" width="18" height="26" rx="2" fill="#3b82f6"></rect>
+										<rect x="114" y="39" width="18" height="31" rx="2" fill="#2563eb"></rect>
+										<rect x="142" y="34" width="18" height="36" rx="2" fill="#1d4ed8"></rect>
+										<rect x="170" y="29" width="18" height="41" rx="2" fill="#1e40af"></rect>
+										<text x="6" y="72" font-size="8" fill="#94a3b8">0</text>
+										<text x="6" y="52" font-size="8" fill="#94a3b8">5k</text>
+										<text x="6" y="32" font-size="8" fill="#94a3b8">10k</text>
+									</svg>
+									<div class="mt-1 flex justify-center gap-3 text-[10px] font-semibold text-slate-400">
+										<span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span>
+									</div>
+								</div>
+
+								<!-- Precio medio: curva suavizada para visualizar estabilidad y crecimiento -->
+								<div class="rounded-2xl border border-slate-200 bg-white p-4">
+									<div class="mb-2 flex items-center justify-between">
+										<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Precio AVG</p>
+										<span class="rounded-full bg-rose-50 px-2 py-1 text-[10px] font-bold text-rose-700">-6.4%</span>
+									</div>
+									<svg viewBox="0 0 220 90" class="h-24 w-full" aria-label="Precio medio anual con variacion">
+										<path d="M20 70 H210 M20 50 H210 M20 30 H210" stroke="#e2e8f0" stroke-width="1" fill="none"></path>
+										<path d="M20 14 V70" stroke="#cbd5e1" stroke-width="1.2"></path>
+										<path d="M20 20 C42 24, 56 22, 76 28 C98 35, 112 34, 132 41 C152 47, 172 50, 195 56" stroke="#e11d48" stroke-width="2.8" fill="none" stroke-linecap="round"></path>
+										<circle cx="20" cy="20" r="2.5" fill="#e11d48"></circle>
+										<circle cx="132" cy="41" r="2.5" fill="#e11d48"></circle>
+										<circle cx="195" cy="56" r="3.2" fill="#e11d48"></circle>
+										<text x="4" y="72" font-size="8" fill="#94a3b8">$90</text>
+										<text x="4" y="52" font-size="8" fill="#94a3b8">$110</text>
+										<text x="4" y="32" font-size="8" fill="#94a3b8">$130</text>
+									</svg>
+									<div class="mt-1 flex justify-center gap-3 text-[10px] font-semibold text-slate-400">
+										<span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Bloque medio: estrategia de contenido -->
+					<div id="contenido" class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft md:p-8">
+						<p class="mb-3 inline-flex rounded-full bg-brand-100 px-4 py-1 text-sm font-semibold text-brand-700">Bloque medio</p>
+						<h3 class="mb-2 text-2xl font-extrabold text-brand-900">Contenido</h3>
+						<p class="mb-8 max-w-3xl text-slate-600">Planificación editorial profesional para publicaciones consistentes, auténticas y enfocadas en resultados.</p>
+						<div class="grid gap-4 md:grid-cols-3">
+							<article class="rounded-2xl border border-slate-200 p-5">
+								<p class="mb-2 text-xs font-bold uppercase tracking-widest text-brand-700">Serie 01</p>
+								<h4 class="mb-2 text-lg font-bold">Historias de valor</h4>
+								<p class="text-sm text-slate-600">Formatos cortos para fortalecer vínculo con la audiencia.</p>
+							</article>
+							<article class="rounded-2xl border border-slate-200 p-5">
+								<p class="mb-2 text-xs font-bold uppercase tracking-widest text-brand-700">Serie 02</p>
+								<h4 class="mb-2 text-lg font-bold">Colaboraciones premium</h4>
+								<p class="text-sm text-slate-600">Campañas con marcas alineadas a tu posicionamiento.</p>
+							</article>
+							<article class="rounded-2xl border border-slate-200 p-5">
+								<p class="mb-2 text-xs font-bold uppercase tracking-widest text-brand-700">Serie 03</p>
+								<h4 class="mb-2 text-lg font-bold">Conversión inteligente</h4>
+								<p class="text-sm text-slate-600">Embudo de contenido para transformar interés en acción.</p>
+							</article>
+						</div>
+					</div>
+
+					<!-- Bloque inferior: datos de contacto comercial -->
+					<div id="contactos" class="rounded-3xl bg-brand-900 p-8 text-white shadow-soft md:p-10">
+						<p class="mb-3 inline-flex rounded-full bg-white/20 px-4 py-1 text-sm font-semibold text-white">Bloque inferior</p>
+						<h3 class="mb-2 text-2xl font-extrabold">Contactos</h3>
+						<p class="mb-6 text-brand-100">Disponible para campañas, alianzas estratégicas y crecimiento de marca.</p>
+						<div class="grid gap-4 text-sm md:grid-cols-3 md:text-base">
+							<p><span class="font-bold text-accent">Email:</span> contacto@empresa.com</p>
+							<p><span class="font-bold text-accent">WhatsApp:</span> +54 9 11 1234 5678</p>
+							<p><span class="font-bold text-accent">Ubicación:</span> Buenos Aires, Argentina</p>
+						</div>
+					</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Sección de perfil de marca/presentación -->
+			<section id="perfil" class="mx-auto max-w-6xl px-6 pb-16">
+				<div class="rounded-3xl border border-slate-200 bg-white p-8 shadow-soft md:p-10">
+					<h3 class="mb-3 text-2xl font-extrabold text-brand-900">Perfil Profesional</h3>
+					<p class="max-w-3xl text-slate-600">Influencer orientado a negocios digitales, branding estratégico y construcción de comunidad. Este diseño prioriza credibilidad, claridad de mensaje y una estética sólida para presentar la empresa desde su inicio.</p>
+				</div>
+			</section>
+		</main>
+	</div>
+</body>
+</html>
