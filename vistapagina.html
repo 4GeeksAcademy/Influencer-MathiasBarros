@@ -4,6 +4,48 @@
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>El Inicio de la Empresa</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=groups,login,money_range" />
+	<style>
+		.material-symbols-outlined {
+			font-variation-settings:
+			"FILL" 0,
+			"wght" 400,
+			"GRAD" 0,
+			"opsz" 24;
+		}
+
+		body.dark-mode {
+			background-color: #0b1220;
+			color: #dbe5f1;
+		}
+
+		body.dark-mode header {
+			background-color: rgba(15, 23, 42, 0.92) !important;
+			border-color: rgba(148, 163, 184, 0.28) !important;
+		}
+
+		body.dark-mode .bg-white,
+		body.dark-mode .bg-white\/90,
+		body.dark-mode .bg-slate-50,
+		body.dark-mode .bg-slate-50\/70 {
+			background-color: #111827 !important;
+		}
+
+		body.dark-mode .text-slate-800,
+		body.dark-mode .text-slate-700,
+		body.dark-mode .text-slate-600,
+		body.dark-mode .text-slate-500,
+		body.dark-mode .text-brand-900 {
+			color: #dbe5f1 !important;
+		}
+
+		body.dark-mode .border-slate-200,
+		body.dark-mode .border-slate-200\/30,
+		body.dark-mode .border-slate-300,
+		body.dark-mode .border-slate-100 {
+			border-color: #334155 !important;
+		}
+	</style>
 	<script src="https://cdn.tailwindcss.com"></script>
 	<script>
 		// Tema base reutilizable para mantener consistencia visual en toda la landing.
@@ -36,11 +78,16 @@
 		<div class="absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-amber-100 blur-3xl opacity-70 -z-10"></div>
 
 		<!-- Header fijo con navegación principal -->
-		<header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur">
+		<header class="sticky top-0 z-50 border-b border-slate-200/30 bg-white/90 backdrop-blur">
 			<div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-				<h1 class="text-lg font-extrabold tracking-wide text-brand-900 md:text-xl">El Inicio de la Empresa</h1>
+				<h1 class="text-lg font-extrabold tracking-wide text-brand-900 md:text-xl">Influencer Dashboard</h1>
 				<nav aria-label="Navegación principal">
 					<ul class="flex items-center gap-2 text-sm font-semibold md:gap-4 md:text-base">
+						<li>
+							<button id="darkModeToggle" type="button" class="rounded-full border border-slate-300 px-4 py-2 text-slate-700 transition hover:bg-brand-100 hover:text-brand-900" aria-label="Activar modo oscuro" title="Cambiar tema">
+								Modo oscuro
+							</button>
+						</li>
 						<li><a href="#inicio" class="rounded-full px-4 py-2 text-slate-700 transition hover:bg-brand-100 hover:text-brand-900">Inicio</a></li>
 						<li><a href="#contenido" class="rounded-full px-4 py-2 text-slate-700 transition hover:bg-brand-100 hover:text-brand-900">Contenido</a></li>
 						<li><a href="#contactos" class="rounded-full px-4 py-2 text-slate-700 transition hover:bg-brand-100 hover:text-brand-900">Contactos</a></li>
@@ -61,13 +108,23 @@
 								<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Centro de alertas</p>
 								<h3 class="text-2xl font-extrabold text-brand-900">Buzon de notificaciones</h3>
 							</div>
-							<span class="rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700">7 sin leer</span>
+							<div class="flex items-center gap-2">
+								<span id="unreadCount" class="rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700">7 sin leer</span>
+								<button id="clearNotificationsBtn" type="button" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600" aria-label="Eliminar todas las notificaciones" title="Eliminar todas las notificaciones">
+									<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+										<path d="M4 7h16"></path>
+										<path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+										<path d="M6 7l1 12a1 1 0 0 0 1 .9h8a1 1 0 0 0 1-.9L18 7"></path>
+										<path d="M10 11v5M14 11v5"></path>
+									</svg>
+								</button>
+							</div>
 						</div>
 
 						<div class="grid gap-4">
 							<div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
 								<p class="mb-3 text-sm font-bold text-slate-700">Redes sociales</p>
-								<div class="space-y-3 text-sm">
+								<div class="space-y-3 text-sm notification-group">
 									<details class="group rounded-xl border border-slate-200 bg-white p-3">
 										<summary class="flex cursor-pointer list-none items-center justify-between gap-2">
 											<div class="flex items-center gap-2">
@@ -97,7 +154,7 @@
 									<details class="group rounded-xl border border-slate-200 bg-white p-3">
 										<summary class="flex cursor-pointer list-none items-center justify-between gap-2">
 											<div class="flex items-center gap-2">
-												<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-100 text-[10px] font-bold text-sky-700">TT</span>
+												<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-100 text-[10px] font-bold text-sky-700">X</span>
 												<p class="font-semibold text-slate-800">2 menciones de marca detectadas</p>
 											</div>
 											<span class="text-xs text-slate-400 transition group-open:rotate-180">v</span>
@@ -112,7 +169,7 @@
 
 							<div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
 								<p class="mb-3 text-sm font-bold text-slate-700">Empresa</p>
-								<div class="space-y-3 text-sm">
+								<div class="space-y-3 text-sm notification-group">
 									<details class="group rounded-xl border border-amber-200 bg-amber-50 p-3">
 										<summary class="flex cursor-pointer list-none items-center justify-between gap-2">
 											<div class="flex items-center gap-2">
@@ -159,106 +216,128 @@
 
 					<div class="flex-1 space-y-6">
 					<div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft md:p-8">
-						<p class="mb-3 inline-flex rounded-full bg-brand-100 px-4 py-1 text-sm font-semibold text-brand-700">Bloque superior</p>
 						<!-- Tarjetas KPI principales -->
 						<div class="grid gap-4 md:grid-cols-4">
 							<div class="relative overflow-hidden rounded-2xl border border-sky-100 bg-slate-50 p-5">
-								<!-- Coloca la imagen enviada como /revenue-bg.png para mostrar este fondo -->
-								<div class="absolute inset-0 bg-[url('./revenue-bg.png')] bg-cover bg-center opacity-25"></div>
-								<div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/80 to-white/90"></div>
+								<span class="absolute left-1/2 top-0 inline-flex h-5 w-10 -translate-x-1/2 -translate-y-px items-end justify-center rounded-b-full border-x border-b border-sky-200 bg-sky-100 pb-0.5 text-sky-700" aria-hidden="true">
+									<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8">
+										<path d="M4 18h16"></path>
+										<path d="M7 14l3-3 3 2 4-5"></path>
+										<circle cx="18" cy="8" r="1"></circle>
+									</svg>
+								</span>
 								<div class="relative z-10">
 									<p class="text-sm font-semibold text-slate-500">Revenue</p>
 									<p class="mt-2 text-3xl font-extrabold text-brand-700">USD 48.600</p>
 									<p class="mt-1 text-xs font-medium text-emerald-600">+12.8% vs mes anterior</p>
 								</div>
 							</div>
-							<div class="rounded-2xl bg-slate-50 p-5">
+							<div class="relative rounded-2xl bg-slate-50 p-5">
+								<span class="absolute left-1/2 top-0 inline-flex h-5 w-10 -translate-x-1/2 -translate-y-px items-end justify-center rounded-b-full border-x border-b border-indigo-200 bg-indigo-100 pb-0.5 text-indigo-700" aria-hidden="true">
+									<span class="material-symbols-outlined text-[14px] leading-none">login</span>
+								</span>
 								<p class="text-sm font-semibold text-slate-500">MRR (suscripciones)</p>
 								<p class="mt-2 text-3xl font-extrabold text-brand-700">USD 9.900</p>
 								<p class="mt-1 text-xs font-medium text-emerald-600">+7.1% crecimiento sostenido</p>
 							</div>
-							<div class="rounded-2xl bg-slate-50 p-5">
+							<div class="relative rounded-2xl bg-slate-50 p-5">
+								<span class="absolute left-1/2 top-0 inline-flex h-5 w-10 -translate-x-1/2 -translate-y-px items-end justify-center rounded-b-full border-x border-b border-rose-200 bg-rose-100 pb-0.5 text-rose-700" aria-hidden="true">
+									<span class="material-symbols-outlined text-[14px] leading-none">money_range</span>
+								</span>
 								<p class="text-sm font-semibold text-slate-500">Precio medio de venta</p>
 								<p class="mt-2 text-3xl font-extrabold text-brand-700">USD 112</p>
 								<p class="mt-1 text-xs font-medium text-rose-600">-6.4% vs periodo anterior</p>
 							</div>
-							<div class="rounded-2xl bg-slate-50 p-5">
+							<div class="relative rounded-2xl bg-slate-50 p-5">
+								<span class="absolute left-1/2 top-0 inline-flex h-5 w-10 -translate-x-1/2 -translate-y-px items-end justify-center rounded-b-full border-x border-b border-emerald-200 bg-emerald-100 pb-0.5 text-emerald-700" aria-hidden="true">
+									<span class="material-symbols-outlined text-[14px] leading-none">groups</span>
+								</span>
 								<p class="text-sm font-semibold text-slate-500">Usuarios activos</p>
-								<p class="mt-2 text-3xl font-extrabold text-brand-700">132 mil</p>
+								<p class="mt-2 text-3xl font-extrabold text-brand-700">132 K views</p>
 								<p class="mt-1 text-xs font-medium text-emerald-600">+1.6% crecimiento anual</p>
 							</div>
 						</div>
 						<!-- Mini dashboard: gráficos compactos de los KPI -->
-						<div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-							<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-								<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Visualizaciones</p>
-								<p class="text-xs font-semibold text-slate-400">Ultimos 6 anos</p>
+						<div class="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 md:p-5">
+							<div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+								<p class="text-sm font-bold uppercase tracking-[0.10em] text-brand-900">Graficos</p>
+								<div class="flex items-center gap-2">
+									<button type="button" data-range="month" class="chart-filter-btn rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-600 transition hover:border-brand-600 hover:text-brand-700">1 mes</button>
+									<button type="button" data-range="year" class="chart-filter-btn rounded-full border border-brand-700 bg-brand-900 px-3 py-1 text-xs font-semibold text-white transition hover:bg-brand-700">1 año</button>
+									<button type="button" data-range="decade" class="chart-filter-btn rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-600 transition hover:border-brand-600 hover:text-brand-700">10 años</button>
+								</div>
 							</div>
-							<div class="grid gap-4 md:grid-cols-3">
+							<div class="grid items-stretch gap-4 md:grid-cols-3">
 								<!-- Revenue: línea con área para mostrar tendencia + volumen -->
-								<div class="rounded-2xl border border-slate-200 bg-white p-4">
+								<div class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4">
 									<div class="mb-2 flex items-center justify-between">
 										<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Revenue</p>
 										<span class="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-600">+12.8%</span>
 									</div>
-									<svg viewBox="0 0 220 90" class="h-24 w-full" aria-label="Revenue anual con tendencia">
+									<div class="flex grow items-center">
+										<svg viewBox="0 0 220 90" class="h-40 w-full" aria-label="Revenue anual con tendencia">
 										<path d="M20 70 H210 M20 50 H210 M20 30 H210" stroke="#e2e8f0" stroke-width="1" fill="none"></path>
 										<path d="M20 14 V70" stroke="#cbd5e1" stroke-width="1.2"></path>
-										<path d="M20 58 L55 52 L90 48 L125 38 L160 30 L195 22 L195 70 L20 70 Z" fill="#bfdbfe" opacity="0.45"></path>
-										<path d="M20 58 L55 52 L90 48 L125 38 L160 30 L195 22" stroke="#1857a4" stroke-width="2.8" fill="none" stroke-linecap="round"></path>
-										<circle cx="195" cy="22" r="3.2" fill="#1857a4"></circle>
+										<path id="revArea" d="M20 58 L55 52 L90 48 L125 38 L160 30 L195 22 L195 70 L20 70 Z" fill="#bfdbfe" opacity="0.45"></path>
+										<path id="revLine" d="M20 58 L55 52 L90 48 L125 38 L160 30 L195 22" stroke="#1857a4" stroke-width="2.8" fill="none" stroke-linecap="round"></path>
+										<circle id="revPoint" cx="195" cy="22" r="3.2" fill="#1857a4"></circle>
 										<text x="12" y="72" font-size="8" fill="#94a3b8">0</text>
 										<text x="6" y="52" font-size="8" fill="#94a3b8">25k</text>
 										<text x="6" y="32" font-size="8" fill="#94a3b8">50k</text>
-									</svg>
-									<div class="mt-1 flex justify-center gap-3 text-[10px] font-semibold text-slate-400">
-										<span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span>
+										</svg>
+									</div>
+									<div id="revLabels" class="mt-1 flex justify-center gap-3 text-[10px] font-semibold text-slate-400">
+										<span>Ene</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Dic</span>
 									</div>
 								</div>
 
 								<!-- MRR: barras mensuales para comparar recurrencia por período -->
-								<div class="rounded-2xl border border-slate-200 bg-white p-4">
+								<div class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4">
 									<div class="mb-2 flex items-center justify-between">
 										<p class="text-xs font-bold uppercase tracking-wider text-slate-500">MRR</p>
 										<span class="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-600">+7.1%</span>
 									</div>
-									<svg viewBox="0 0 220 90" class="h-24 w-full" aria-label="MRR anual en barras">
+									<div class="flex grow items-center">
+										<svg viewBox="0 0 220 90" class="h-40 w-full" aria-label="MRR anual en barras">
 										<path d="M20 70 H210 M20 50 H210 M20 30 H210" stroke="#e2e8f0" stroke-width="1" fill="none"></path>
 										<path d="M20 14 V70" stroke="#cbd5e1" stroke-width="1.2"></path>
-										<rect x="30" y="52" width="18" height="18" rx="2" fill="#93c5fd"></rect>
-										<rect x="58" y="48" width="18" height="22" rx="2" fill="#60a5fa"></rect>
-										<rect x="86" y="44" width="18" height="26" rx="2" fill="#3b82f6"></rect>
-										<rect x="114" y="39" width="18" height="31" rx="2" fill="#2563eb"></rect>
-										<rect x="142" y="34" width="18" height="36" rx="2" fill="#1d4ed8"></rect>
-										<rect x="170" y="29" width="18" height="41" rx="2" fill="#1e40af"></rect>
+										<rect id="mrrBar0" x="30" y="52" width="18" height="18" rx="2" fill="#93c5fd"></rect>
+										<rect id="mrrBar1" x="58" y="48" width="18" height="22" rx="2" fill="#60a5fa"></rect>
+										<rect id="mrrBar2" x="86" y="44" width="18" height="26" rx="2" fill="#3b82f6"></rect>
+										<rect id="mrrBar3" x="114" y="39" width="18" height="31" rx="2" fill="#2563eb"></rect>
+										<rect id="mrrBar4" x="142" y="34" width="18" height="36" rx="2" fill="#1d4ed8"></rect>
+										<rect id="mrrBar5" x="170" y="29" width="18" height="41" rx="2" fill="#1e40af"></rect>
 										<text x="6" y="72" font-size="8" fill="#94a3b8">0</text>
 										<text x="6" y="52" font-size="8" fill="#94a3b8">5k</text>
 										<text x="6" y="32" font-size="8" fill="#94a3b8">10k</text>
-									</svg>
-									<div class="mt-1 flex justify-center gap-3 text-[10px] font-semibold text-slate-400">
-										<span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span>
+										</svg>
+									</div>
+									<div id="mrrLabels" class="mt-1 flex justify-center gap-3 text-[10px] font-semibold text-slate-400">
+										<span>Ene</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Dic</span>
 									</div>
 								</div>
 
 								<!-- Precio medio: curva suavizada para visualizar estabilidad y crecimiento -->
-								<div class="rounded-2xl border border-slate-200 bg-white p-4">
+								<div class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-4">
 									<div class="mb-2 flex items-center justify-between">
 										<p class="text-xs font-bold uppercase tracking-wider text-slate-500">Precio AVG</p>
 										<span class="rounded-full bg-rose-50 px-2 py-1 text-[10px] font-bold text-rose-700">-6.4%</span>
 									</div>
-									<svg viewBox="0 0 220 90" class="h-24 w-full" aria-label="Precio medio anual con variacion">
+									<div class="flex grow items-center">
+										<svg viewBox="0 0 220 90" class="h-40 w-full" aria-label="Precio medio anual con variacion">
 										<path d="M20 70 H210 M20 50 H210 M20 30 H210" stroke="#e2e8f0" stroke-width="1" fill="none"></path>
 										<path d="M20 14 V70" stroke="#cbd5e1" stroke-width="1.2"></path>
-										<path d="M20 20 C42 24, 56 22, 76 28 C98 35, 112 34, 132 41 C152 47, 172 50, 195 56" stroke="#e11d48" stroke-width="2.8" fill="none" stroke-linecap="round"></path>
-										<circle cx="20" cy="20" r="2.5" fill="#e11d48"></circle>
-										<circle cx="132" cy="41" r="2.5" fill="#e11d48"></circle>
-										<circle cx="195" cy="56" r="3.2" fill="#e11d48"></circle>
+										<path id="priceLine" d="M20 20 L55 24 L90 28 L125 35 L160 45 L195 56" stroke="#e11d48" stroke-width="2.8" fill="none" stroke-linecap="round"></path>
+										<circle id="pricePoint0" cx="20" cy="20" r="2.5" fill="#e11d48"></circle>
+										<circle id="pricePoint3" cx="125" cy="35" r="2.5" fill="#e11d48"></circle>
+										<circle id="pricePoint5" cx="195" cy="56" r="3.2" fill="#e11d48"></circle>
 										<text x="4" y="72" font-size="8" fill="#94a3b8">$90</text>
 										<text x="4" y="52" font-size="8" fill="#94a3b8">$110</text>
 										<text x="4" y="32" font-size="8" fill="#94a3b8">$130</text>
-									</svg>
-									<div class="mt-1 flex justify-center gap-3 text-[10px] font-semibold text-slate-400">
-										<span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span>
+										</svg>
+									</div>
+									<div id="priceLabels" class="mt-1 flex justify-center gap-3 text-[10px] font-semibold text-slate-400">
+										<span>Ene</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Dic</span>
 									</div>
 								</div>
 							</div>
@@ -268,23 +347,88 @@
 					<!-- Bloque medio: estrategia de contenido -->
 					<div id="contenido" class="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft md:p-8">
 						<p class="mb-3 inline-flex rounded-full bg-brand-100 px-4 py-1 text-sm font-semibold text-brand-700">Bloque medio</p>
-						<h3 class="mb-2 text-2xl font-extrabold text-brand-900">Contenido</h3>
-						<p class="mb-8 max-w-3xl text-slate-600">Planificación editorial profesional para publicaciones consistentes, auténticas y enfocadas en resultados.</p>
-						<div class="grid gap-4 md:grid-cols-3">
-							<article class="rounded-2xl border border-slate-200 p-5">
-								<p class="mb-2 text-xs font-bold uppercase tracking-widest text-brand-700">Serie 01</p>
-								<h4 class="mb-2 text-lg font-bold">Historias de valor</h4>
-								<p class="text-sm text-slate-600">Formatos cortos para fortalecer vínculo con la audiencia.</p>
+						<h3 class="mb-2 text-2xl font-extrabold text-brand-900">Ingresos por medios y pomociones</h3>
+						<div class="grid gap-4 lg:grid-cols-[0.95fr_1.35fr]">
+							<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+								<p class="mb-2 text-xs font-bold uppercase tracking-widest text-brand-700">Promociones</p>
+								<ul class="space-y-3 text-sm">
+									<li class="flex items-center justify-between rounded-lg bg-white px-3 py-2 border border-slate-200">
+										<span class="font-semibold text-slate-700">Producto A (Vestidos)</span>
+										<div class="flex items-center gap-3">
+											<span class="text-xs font-semibold text-slate-500">(32)</span>
+											<span class="font-bold text-brand-900">50 €</span>
+										</div>
+									</li>
+									<li class="flex items-center justify-between rounded-lg bg-white px-3 py-2 border border-slate-200">
+										<span class="font-semibold text-slate-700">Producto B (Accesorios)</span>
+										<div class="flex items-center gap-3">
+											<span class="text-xs font-semibold text-slate-500">(18)</span>
+											<span class="font-bold text-brand-900">120 €</span>
+										</div>
+									</li>
+									<li class="flex items-center justify-between rounded-lg bg-white px-3 py-2 border border-slate-200">
+										<span class="font-semibold text-slate-700">Producto C (Zapatos)</span>
+										<div class="flex items-center gap-3">
+											<span class="text-xs font-semibold text-slate-500">(24)</span>
+											<span class="font-bold text-brand-900">80 €</span>
+										</div>
+									</li>
+								</ul>
 							</article>
+
 							<article class="rounded-2xl border border-slate-200 p-5">
-								<p class="mb-2 text-xs font-bold uppercase tracking-widest text-brand-700">Serie 02</p>
-								<h4 class="mb-2 text-lg font-bold">Colaboraciones premium</h4>
-								<p class="text-sm text-slate-600">Campañas con marcas alineadas a tu posicionamiento.</p>
-							</article>
-							<article class="rounded-2xl border border-slate-200 p-5">
-								<p class="mb-2 text-xs font-bold uppercase tracking-widest text-brand-700">Serie 03</p>
-								<h4 class="mb-2 text-lg font-bold">Conversión inteligente</h4>
-								<p class="text-sm text-slate-600">Embudo de contenido para transformar interés en acción.</p>
+								<p class="mb-4 text-xs font-bold uppercase tracking-widest text-slate-600">Resumen de contenido</p>
+								<div class="space-y-4">
+									<div>
+										<div class="mb-2 flex items-end justify-between">
+											<p class="text-xs font-bold uppercase tracking-widest text-red-600">YouTube</p>
+											<div class="flex items-center gap-3">
+												<h4 class="text-base font-bold">USD 14.800</h4>
+												<span class="text-sm font-bold text-red-600">74%</span>
+											</div>
+										</div>
+										<div class="relative h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+											<div class="absolute inset-y-0 left-1/4 w-px bg-slate-300"></div>
+											<div class="absolute inset-y-0 left-1/2 w-px bg-slate-300"></div>
+											<div class="absolute inset-y-0 left-3/4 w-px bg-slate-300"></div>
+											<div class="h-full w-[74%] rounded-full bg-red-500"></div>
+										</div>
+									</div>
+
+									<div>
+										<div class="mb-2 flex items-end justify-between">
+											<p class="text-xs font-bold uppercase tracking-widest text-fuchsia-600">Instagram</p>
+											<div class="flex items-center gap-3">
+												<h4 class="text-base font-bold">USD 10.200</h4>
+												<span class="text-sm font-bold text-fuchsia-600">58%</span>
+											</div>
+										</div>
+										<div class="relative h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+											<div class="absolute inset-y-0 left-1/4 w-px bg-slate-300"></div>
+											<div class="absolute inset-y-0 left-1/2 w-px bg-slate-300"></div>
+											<div class="absolute inset-y-0 left-3/4 w-px bg-slate-300"></div>
+											<div class="h-full w-[58%] rounded-full bg-fuchsia-500"></div>
+										</div>
+									</div>
+
+									<div>
+										<div class="mb-2 flex items-end justify-between">
+											<p class="text-xs font-bold uppercase tracking-widest text-slate-700">X</p>
+											<div class="flex items-center gap-3">
+												<h4 class="text-base font-bold">USD 3.900</h4>
+												<span class="text-sm font-bold text-slate-700">27%</span>
+											</div>
+										</div>
+										<div class="relative h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+											<div class="absolute inset-y-0 left-1/4 w-px bg-slate-300"></div>
+											<div class="absolute inset-y-0 left-1/2 w-px bg-slate-300"></div>
+											<div class="absolute inset-y-0 left-3/4 w-px bg-slate-300"></div>
+											<div class="h-full w-[27%] rounded-full bg-slate-700"></div>
+										</div>
+									</div>
+								</div>
+
+		
 							</article>
 						</div>
 					</div>
@@ -298,6 +442,22 @@
 							<p><span class="font-bold text-accent">Email:</span> contacto@empresa.com</p>
 							<p><span class="font-bold text-accent">WhatsApp:</span> +54 9 11 1234 5678</p>
 							<p><span class="font-bold text-accent">Ubicación:</span> Buenos Aires, Argentina</p>
+						</div>
+						<div class="mt-6 grid gap-4 lg:grid-cols-2">
+							<article class="rounded-2xl border border-white/20 bg-white/10 p-5">
+								<p class="mb-3 text-xs font-bold uppercase tracking-widest text-brand-100">Comentarios destacados</p>
+								<ul class="space-y-3 text-sm text-brand-50 md:text-base">
+									<li class="rounded-xl border border-white/15 bg-white/5 p-3">"Tu contenido me ayudo a lanzar mi emprendimiento en menos de 30 dias."</li>
+									<li class="rounded-xl border border-white/15 bg-white/5 p-3">"La colaboracion con marcas se siente autentica y con valor real para la comunidad."</li>
+									<li class="rounded-xl border border-white/15 bg-white/5 p-3">"Tus estrategias de ventas en redes son claras y faciles de aplicar."</li>
+								</ul>
+							</article>
+							<article class="rounded-2xl border border-accent/60 bg-slate-950/30 p-5">
+								<p class="mb-3 text-xs font-bold uppercase tracking-widest text-accent">Tiempo de popularidad mas alta</p>
+								<p class="text-lg font-extrabold text-white">Septiembre 2025 - Enero 2026</p>
+								<p class="mt-2 text-sm text-brand-100 md:text-base">Pico de alcance organico entre 19:00 y 22:00 (GMT-3), con un aumento promedio del 34% en interacciones.</p>
+								<div class="mt-4 inline-flex items-center rounded-full border border-accent/60 bg-accent/10 px-3 py-1 text-xs font-bold text-accent">Mejor franja: martes y jueves, 20:30</div>
+							</article>
 						</div>
 					</div>
 					</div>
@@ -313,5 +473,165 @@
 			</section>
 		</main>
 	</div>
+	<script>
+		// Alterna entre modo claro y oscuro y guarda la preferencia local.
+		(function () {
+			const toggleBtn = document.getElementById("darkModeToggle");
+			if (!toggleBtn) return;
+
+			const storageKey = "dashboard-theme";
+			const setDarkMode = (isDark) => {
+				document.body.classList.toggle("dark-mode", isDark);
+				toggleBtn.textContent = isDark ? "Modo claro" : "Modo oscuro";
+				toggleBtn.setAttribute("aria-label", isDark ? "Activar modo claro" : "Activar modo oscuro");
+			};
+
+			const saved = localStorage.getItem(storageKey);
+			setDarkMode(saved === "dark");
+
+			toggleBtn.addEventListener("click", () => {
+				const isDark = !document.body.classList.contains("dark-mode");
+				setDarkMode(isDark);
+				localStorage.setItem(storageKey, isDark ? "dark" : "light");
+			});
+		})();
+
+		// Limpia todas las notificaciones del buzón y actualiza el contador visual.
+		(function () {
+			const buzon = document.getElementById("buzon");
+			const clearBtn = document.getElementById("clearNotificationsBtn");
+			const unreadCount = document.getElementById("unreadCount");
+			if (!buzon || !clearBtn || !unreadCount) return;
+
+			const updateCounter = () => {
+				const total = buzon.querySelectorAll("details").length;
+				unreadCount.textContent = total === 0 ? "0 sin leer" : `${total} sin leer`;
+			};
+
+			clearBtn.addEventListener("click", () => {
+				buzon.querySelectorAll("details").forEach((item) => item.remove());
+				buzon.querySelectorAll(".notification-group").forEach((group) => {
+					if (group.querySelector("details")) return;
+					const empty = document.createElement("p");
+					empty.className = "rounded-xl border border-dashed border-slate-300 bg-white p-3 text-xs text-slate-500";
+					empty.textContent = "No hay notificaciones pendientes.";
+					group.appendChild(empty);
+				});
+				updateCounter();
+			});
+
+			updateCounter();
+		})();
+
+		// Filtro temporal de graficos (1 mes, 1 ano, 10 anos).
+		(function () {
+			const buttons = Array.from(document.querySelectorAll(".chart-filter-btn"));
+			const periodLabel = document.getElementById("chartPeriodLabel");
+			const revLine = document.getElementById("revLine");
+			const revArea = document.getElementById("revArea");
+			const revPoint = document.getElementById("revPoint");
+			const priceLine = document.getElementById("priceLine");
+			const pricePoint0 = document.getElementById("pricePoint0");
+			const pricePoint3 = document.getElementById("pricePoint3");
+			const pricePoint5 = document.getElementById("pricePoint5");
+			const revLabels = document.getElementById("revLabels");
+			const mrrLabels = document.getElementById("mrrLabels");
+			const priceLabels = document.getElementById("priceLabels");
+
+			if (!buttons.length || !revLine || !revArea || !revPoint || !priceLine || !pricePoint0 || !pricePoint3 || !pricePoint5 || !revLabels || !mrrLabels || !priceLabels) return;
+
+			const xPoints = [20, 55, 90, 125, 160, 195];
+			const mrrBars = [
+				document.getElementById("mrrBar0"),
+				document.getElementById("mrrBar1"),
+				document.getElementById("mrrBar2"),
+				document.getElementById("mrrBar3"),
+				document.getElementById("mrrBar4"),
+				document.getElementById("mrrBar5")
+			];
+
+			const datasets = {
+				month: {
+					period: "Ultimos 30 dias",
+					labels: ["S1", "S2", "S3", "S4", "S5", "S6"],
+					revenue: [58, 54, 50, 46, 43, 40],
+					mrr: [38, 42, 36, 48, 52, 45],
+					price: [40, 38, 41, 36, 39, 42]
+				},
+				year: {
+					period: "Ultimos 12 meses",
+					labels: ["Ene", "Mar", "May", "Jul", "Sep", "Dic"],
+					revenue: [58, 52, 48, 38, 30, 22],
+					mrr: [18, 22, 26, 31, 36, 41],
+					price: [20, 24, 28, 35, 45, 56]
+				},
+				decade: {
+					period: "Ultimos 10 anos",
+					labels: ["2015", "2017", "2019", "2021", "2023", "2025"],
+					revenue: [66, 60, 52, 43, 35, 26],
+					mrr: [14, 19, 25, 30, 35, 39],
+					price: [18, 23, 30, 36, 47, 60]
+				}
+			};
+
+			const setLabels = (container, labels) => {
+				container.innerHTML = labels.map((label) => `<span>${label}</span>`).join("");
+			};
+
+			const makePath = (values) => {
+				return values.map((y, i) => `${i === 0 ? "M" : "L"}${xPoints[i]} ${y}`).join(" ");
+			};
+
+			const applyRange = (range) => {
+				const data = datasets[range];
+				if (!data) return;
+
+				const revPath = makePath(data.revenue);
+				revLine.setAttribute("d", revPath);
+				revArea.setAttribute("d", `${revPath} L195 70 L20 70 Z`);
+				revPoint.setAttribute("cx", String(xPoints[5]));
+				revPoint.setAttribute("cy", String(data.revenue[5]));
+
+				priceLine.setAttribute("d", makePath(data.price));
+				pricePoint0.setAttribute("cx", String(xPoints[0]));
+				pricePoint0.setAttribute("cy", String(data.price[0]));
+				pricePoint3.setAttribute("cx", String(xPoints[3]));
+				pricePoint3.setAttribute("cy", String(data.price[3]));
+				pricePoint5.setAttribute("cx", String(xPoints[5]));
+				pricePoint5.setAttribute("cy", String(data.price[5]));
+
+				mrrBars.forEach((bar, index) => {
+					if (!bar) return;
+					const y = data.mrr[index];
+					const h = 70 - y;
+					bar.setAttribute("y", String(y));
+					bar.setAttribute("height", String(h));
+				});
+
+				setLabels(revLabels, data.labels);
+				setLabels(mrrLabels, data.labels);
+				setLabels(priceLabels, data.labels);
+				if (periodLabel) {
+					periodLabel.textContent = data.period;
+				}
+
+				buttons.forEach((btn) => {
+					const active = btn.getAttribute("data-range") === range;
+					btn.classList.toggle("bg-brand-900", active);
+					btn.classList.toggle("border-brand-700", active);
+					btn.classList.toggle("text-white", active);
+					btn.classList.toggle("bg-white", !active);
+					btn.classList.toggle("border-slate-300", !active);
+					btn.classList.toggle("text-slate-600", !active);
+				});
+			};
+
+			buttons.forEach((btn) => {
+				btn.addEventListener("click", () => applyRange(btn.getAttribute("data-range")));
+			});
+
+			applyRange("year");
+		})();
+	</script>
 </body>
 </html>
